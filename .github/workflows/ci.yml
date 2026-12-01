@@ -17,14 +17,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: "npm"
-          cache-dependency-path: package.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        working-directory: src
-        run: npm install
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
 
       - name: Run tests
-        working-directory: tests
-        run: npm test
+        run: npm test -- --run

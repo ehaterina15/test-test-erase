@@ -9,8 +9,11 @@
 ```
 intro/
 ├── src/
-│   └── index.js          # Source code
+│   ├── assets/
+│   │   └── error-messages.ts
+│   └── index.ts          # Source code
 ├── tests/
-│   └── index.test.js     # Test suite
-└── package.json
+│   └── index.test.ts     # Test suite
+├── package.json
+└── tsconfig.json
 ```
